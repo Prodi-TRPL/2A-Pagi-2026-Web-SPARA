@@ -22,6 +22,21 @@ const menuByRole = {
     { icon: "material-symbols:history", label: "Riwayat", href: "/riwayat" },
     { icon: "mdi:calendar-month", label: "Kalender", href: "/kalender" },
   ],
+  student: [
+    { icon: "mdi:view-dashboard", label: "Dashboard", href: "/dashboard" },
+    {
+      icon: "octicon:checklist-16",
+      label: "Peminjaman Ruangan",
+      href: "/pengajuan-ruangan",
+    },
+    {
+      icon: "material-symbols:monitor-outline",
+      label: "Peminjaman Peralatan",
+      href: "/peminjaman-peralatan",
+    },
+    { icon: "material-symbols:history", label: "Riwayat", href: "/riwayat" },
+    { icon: "mdi:calendar-month", label: "Kalender", href: "/kalender" },
+  ],
   pic: [
     { icon: "mdi:view-dashboard", label: "Dashboard", href: "/dashboard" },
     {
@@ -185,7 +200,7 @@ const Sidebar = () => {
         </div>
         {/* Tombol tutup — hanya tampil di mobile */}
         <button
-          className="lg:hidden p-1 rounded-md hover:bg-[#682B3C] transition-colors"
+          className="lg:hidden p-1 rounded-md hover:bg-[#126A64] transition-colors"
           onClick={() => setIsOpen(false)}
           aria-label="Tutup menu"
         >
@@ -199,8 +214,8 @@ const Sidebar = () => {
       <div
         onClick={() => { setShowProfileModal(true); setIsOpen(false); }}
         className="mx-1 mt-3 flex flex-row items-center gap-3 p-3 rounded-xl cursor-pointer
-                   transition-all duration-200 hover:bg-[#6d1c30] bg-[#6d1c3055]
-                   border border-white/10 group"
+                   transition-all duration-200 hover:bg-[#126A64] bg-[#061917]/35
+                   border border-white/15 group"
       >
         {/* Avatar */}
         <div className="relative shrink-0">
@@ -212,20 +227,20 @@ const Sidebar = () => {
                 className="w-full h-full rounded-full object-cover"
               />
             ) : (
-              <Icon icon="fa6-solid:user" className="text-gray-400" width="16" />
+              <Icon icon="fa6-solid:user" className="text-[#1B4F4A]" width="16" />
             )}
           </div>
           {/* Online dot */}
-          <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-400 border-2 border-[#862440] rounded-full" />
+          <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#4CAF50] border-2 border-[#1B4F4A] rounded-full" />
         </div>
 
         {/* Info */}
         <div className="flex-1 min-w-0">
-          <h1 className="text-[14px] font-semibold truncate text-white leading-tight group-hover:text-[#FFEDDD] transition-colors">
+          <h1 className="text-[14px] font-semibold truncate text-white leading-tight group-hover:text-[#E6FAF7] transition-colors">
             {currentUser?.name || "Nama Pengguna"}
           </h1>
-          <span className="inline-block mt-0.5 bg-[#682B3C] text-[#FFEDDD] text-[10px] font-semibold px-2 py-0.5 rounded-full capitalize">
-            {role}
+          <span className="inline-block mt-0.5 bg-[#126A64] text-white text-[10px] font-semibold px-2 py-0.5 rounded-full capitalize">
+            {role === "student" ? "mahasiswa" : role}
           </span>
         </div>
 
@@ -243,8 +258,8 @@ const Sidebar = () => {
               key={menu.href + menu.label}
               href={menu.href}
               onClick={() => setIsOpen(false)}
-              className={`flex flex-row gap-3 items-center p-4 rounded-lg text-[#FFEDDD] transition-colors
-                ${isActive ? "bg-[#682B3C] font-bold" : "hover:bg-[#682B3C]"}`}
+              className={`flex flex-row gap-3 items-center p-4 rounded-lg text-white transition-colors
+                ${isActive ? "bg-[#126A64] font-bold border border-[#20A99A]/40" : "hover:bg-[#126A64]/70"}`}
             >
               <Icon icon={menu.icon} width="28" height="28" />
               <span className="text-[18px] font-semibold">{menu.label}</span>
@@ -257,9 +272,9 @@ const Sidebar = () => {
       <div className="mt-auto mb-5 px-1">
         <button
           onClick={handleLogoutClick}
-          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-white/15
-                     text-white/70 text-[13px] font-medium
-                     hover:bg-red-700/30 hover:text-white hover:border-red-400/40 transition-all duration-200"
+          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-white/20
+                     text-white/85 text-[13px] font-medium
+                     hover:bg-[#FF5252]/25 hover:text-white hover:border-[#FF5252]/50 transition-all duration-200"
         >
           <Icon icon="material-symbols:logout-rounded" width="18" />
           Keluar Aplikasi
@@ -271,15 +286,15 @@ const Sidebar = () => {
   return (
     <>
       {/* ── DESKTOP SIDEBAR (lg ke atas) ── */}
-      <div className="hidden lg:flex min-w-[300px] w-[300px] h-screen fixed top-0 left-0 overflow-y-auto bg-[#862440] text-white flex-col ">
+      <div className="hidden lg:flex min-w-[300px] w-[300px] h-screen fixed top-0 left-0 overflow-y-auto bg-gradient-to-b from-[#1B4F4A] to-[#1D6C64] text-white flex-col">
         <SidebarContent />
       </div>
 
       {/* ── MOBILE: TOPBAR dengan tombol hamburger ── */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-[#862440] text-white flex flex-row items-center px-4 py-2 shadow-md h-[56px]">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-gradient-to-r from-[#1B4F4A] to-[#20A99A] text-white flex flex-row items-center px-4 py-2 shadow-md h-[56px]">
         <button
           onClick={() => setIsOpen(true)}
-          className="p-1 rounded-md hover:bg-[#682B3C] transition-colors"
+          className="p-1 rounded-md hover:bg-[#126A64] transition-colors"
           aria-label="Buka menu"
         >
           <Icon icon="mdi:menu" width="30" />
@@ -307,7 +322,7 @@ const Sidebar = () => {
 
       {/* ── MOBILE: DRAWER PANEL ── */}
       <div
-        className={`lg:hidden fixed top-0 left-0 z-50 h-screen w-[300px] bg-[#862440] text-white overflow-y-auto
+        className={`lg:hidden fixed top-0 left-0 z-50 h-screen w-[300px] bg-gradient-to-b from-[#1B4F4A] to-[#1D6C64] text-white overflow-y-auto
                     transform transition-transform duration-300 ease-in-out
                     ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
@@ -322,25 +337,25 @@ const Sidebar = () => {
             onClick={cancelLogout}
           />
           <div className="relative bg-white rounded-2xl shadow-2xl p-8 w-[320px] mx-4 flex flex-col items-center gap-4 z-10">
-            <div className="bg-[#FFF0F3] rounded-full p-4">
-              <Icon icon="uil:signout" width="40" color="#862440" />
+            <div className="bg-[#E6F4F2] rounded-full p-4">
+              <Icon icon="uil:signout" width="40" color="#126A64" />
             </div>
-            <h2 className="text-[18px] font-bold text-gray-800 text-center">
+            <h2 className="text-[18px] font-bold text-[#202B2D] text-center">
               Konfirmasi Keluar
             </h2>
-            <p className="text-gray-500 text-center text-[14px]">
+            <p className="text-[#757575] text-center text-[14px]">
               Apakah anda yakin ingin keluar dari aplikasi?
             </p>
             <div className="flex flex-row gap-3 w-full mt-2">
               <button
                 onClick={cancelLogout}
-                className="flex-1 py-2 rounded-lg border border-[#862440] text-[#862440] font-semibold hover:bg-[#FFF0F3] transition-colors"
+                className="flex-1 py-2 rounded-lg border border-[#126A64] text-[#126A64] font-semibold hover:bg-[#E6F4F2] transition-colors"
               >
                 Batal
               </button>
               <button
                 onClick={confirmLogout}
-                className="flex-1 py-2 rounded-lg bg-[#862440] text-white font-semibold hover:bg-[#6a1c32] transition-colors"
+                className="flex-1 py-2 rounded-lg bg-[#126A64] text-white font-semibold hover:bg-[#1B4F4A] transition-colors"
               >
                 Keluar
               </button>
@@ -348,6 +363,7 @@ const Sidebar = () => {
           </div>
         </div>
       )}
+      
       {showProfileModal && (
         <ModalProfile onClose={() => setShowProfileModal(false)} />
       )}

@@ -15,7 +15,7 @@ const Dashboard = () => {
   const role = currentUser?.role?.toLowerCase() || "";
 
   return (
-    <div className="bg-gradient-to-b from-[#FFF6F1] to-[#FFD1D1] min-h-screen">
+    <div className="bg-[#FBF7EE] min-h-screen">
       <Sidebar />
       <div className="min-w-[300px] min-h-screen flex flex-col px-3">
         <div className="md:p-[50px] p-4 lg:ml-[300px]">

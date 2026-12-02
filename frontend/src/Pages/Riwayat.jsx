@@ -367,7 +367,7 @@ const Riwayat = () => {
   ];
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-[#FFF6F1] via-[#FFE4E6] to-[#FFD1D1]">
+    <div className="bg-[#FBF7EE] min-h-screen">
       <Sidebar />
       <div className="lg:ml-[300px] flex-1 lg:p-10 p-4 overflow-y-auto">
 

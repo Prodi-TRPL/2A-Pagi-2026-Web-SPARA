@@ -16,10 +16,10 @@ const Dropdown = ({ label, icon, options, value, onChange, disabled }) => {
         onClick={() => setOpen((v) => !v)}
         className={`flex items-center gap-2 border rounded-full px-4 py-1.5 text-[13px] font-semibold transition shadow-sm ${
           disabled
-            ? "border-pink-100 text-pink-200 bg-white cursor-not-allowed"
+            ? "border-[#D8E8E6] text-[#9BB5B2] bg-white cursor-not-allowed"
             : value
-            ? "border-[#C0254A] text-white bg-[#C0254A]"
-            : "border-pink-300 text-[#C0254A] bg-white hover:bg-pink-50"
+            ? "border-[#126A64] text-white bg-[#126A64]"
+            : "border-[#20A99A]/50 text-[#126A64] bg-white hover:bg-[#E6F4F2]"
         }`}
       >
         <Icon icon={icon} width={14} />
@@ -41,8 +41,8 @@ const Dropdown = ({ label, icon, options, value, onChange, disabled }) => {
             <button
               key={opt}
               onClick={() => { onChange(opt); setOpen(false); }}
-              className={`w-full text-left px-4 py-2 text-[12px] hover:bg-pink-50 ${
-                value === opt ? "text-[#C0254A] font-bold" : "text-gray-700"
+              className={`w-full text-left px-4 py-2 text-[12px] hover:bg-[#E6F4F2] ${
+                value === opt ? "text-[#126A64] font-bold" : "text-gray-700"
               }`}
             >
               {opt}
@@ -78,8 +78,8 @@ const FilterKapasitas = ({ value, onChange }) => {
         onClick={() => setOpen((v) => !v)}
         className={`flex items-center gap-2 border rounded-full px-4 py-1.5 text-[13px] font-semibold transition shadow-sm ${
           value !== null && value !== undefined
-            ? "border-[#C0254A] text-white bg-[#C0254A]"
-            : "border-pink-300 text-[#C0254A] bg-white hover:bg-pink-50"
+            ? "border-[#126A64] text-white bg-[#126A64]"
+            : "border-[#20A99A]/50 text-[#126A64] bg-white hover:bg-[#E6F4F2]"
         }`}
       >
         <Icon icon="mdi:account-group" width={14} />
@@ -100,16 +100,16 @@ const FilterKapasitas = ({ value, onChange }) => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Contoh: 65"
-              className="flex-1 border border-pink-200 rounded-full px-3 py-1.5 text-[13px] outline-none focus:border-[#C0254A] text-center"
+              className="flex-1 border border-[#20A99A]/40 rounded-full px-3 py-1.5 text-[13px] outline-none focus:border-[#126A64] text-center"
             />
             <span className="text-[12px] text-gray-400">orang</span>
           </div>
           <p className="text-[10px] text-gray-300 mb-3">Maks. input: 100</p>
           <div className="flex gap-2">
-            <button onClick={handleClear} className="flex-1 border border-pink-300 text-[#C0254A] text-[12px] font-semibold rounded-full py-1.5 hover:bg-pink-50 transition">
+            <button onClick={handleClear} className="flex-1 border border-[#20A99A]/50 text-[#126A64] text-[12px] font-semibold rounded-full py-1.5 hover:bg-[#E6F4F2] transition">
               Hapus
             </button>
-            <button onClick={handleApply} className="flex-1 bg-[#C0254A] text-white text-[12px] font-semibold rounded-full py-1.5 hover:opacity-90 transition">
+            <button onClick={handleApply} className="flex-1 bg-[#126A64] text-white text-[12px] font-semibold rounded-full py-1.5 hover:bg-[#1B4F4A] transition">
               Terapkan
             </button>
           </div>
@@ -211,7 +211,7 @@ const GedungCard = ({ ruangan, onDetail, onAjukan }) => {
   const s = statusStyles[status] || statusStyles["TERSEDIA"];
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden border border-pink-100 shadow-[0_6px_20px_rgba(0,0,0,0.07)] flex flex-col hover:scale-[1.02] hover:shadow-xl transition duration-300">
+    <div className="bg-white rounded-2xl overflow-hidden border border-[#E6E0D4] shadow-[0_6px_20px_rgba(0,0,0,0.07)] flex flex-col hover:scale-[1.02] hover:shadow-xl transition duration-300">
       <div className="relative h-[155px] bg-gradient-to-br from-sky-300 to-blue-500 overflow-hidden">
         <div className="absolute inset-0 flex items-end justify-center pb-3">
           <img src={gedung_utama} className="absolute inset-0 w-full h-full object-cover" />
@@ -221,15 +221,15 @@ const GedungCard = ({ ruangan, onDetail, onAjukan }) => {
         </div>
       </div>
 
-      <div className="bg-[#3D0C1F] p-3 flex-1 flex flex-col gap-2">
+      <div className="bg-gradient-to-b from-[#1B4F4A] to-[#126A64] p-3 flex-1 flex flex-col gap-2">
         <h3 className="text-white font-bold text-[12px] leading-tight line-clamp-2">{name}</h3>
 
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-1 text-pink-200 text-[10px]">
+          <div className="flex items-center gap-1 text-[#E0F2F1] text-[10px]">
             <Icon icon="mdi:office-building" width={11} />
             <span className="truncate">{gedung}</span>
           </div>
-          <div className="flex items-center gap-1 text-pink-200 text-[10px]">
+          <div className="flex items-center gap-1 text-[#E0F2F1] text-[10px]">
             <Icon icon="mdi:stairs" width={11} />
             <span>{lantai}</span>
           </div>
@@ -238,7 +238,7 @@ const GedungCard = ({ ruangan, onDetail, onAjukan }) => {
         <div className="flex gap-1.5 mt-1">
           <button
             onClick={() => onDetail(ruangan)}
-            className="flex items-center gap-1 border border-pink-300 text-pink-200 text-[10px] px-2.5 py-1 rounded-full hover:bg-pink-800/30 transition"
+            className="flex items-center gap-1 border border-white/40 text-white text-[10px] px-2.5 py-1 rounded-full hover:bg-[#20A99A]/30 transition"
           >
             <Icon icon="mdi:information-outline" width={11} />
             Detail
@@ -247,12 +247,12 @@ const GedungCard = ({ ruangan, onDetail, onAjukan }) => {
           {canApply ? (
             <button
               onClick={() => onAjukan(ruangan)}
-              className="flex items-center gap-1 border border-pink-300 text-pink-200 text-[10px] px-2.5 py-1 rounded-full hover:bg-pink-800/30 transition">
+              className="flex items-center gap-1 border border-white/40 text-white text-[10px] px-2.5 py-1 rounded-full hover:bg-[#20A99A]/30 transition">
               <Icon icon="mdi:plus" width={11} />
               Ajukan
             </button>
           ) : (
-            <button disabled className="flex items-center gap-1 border border-pink-300/30 text-pink-200/30 text-[10px] px-2.5 py-1 rounded-full cursor-not-allowed">
+            <button disabled className="flex items-center gap-1 border border-white/20 text-white/40 text-[10px] px-2.5 py-1 rounded-full cursor-not-allowed">
               <Icon icon="mdi:cancel" width={11} />
               {status === "MAINTENANCE" ? "Maintenance" : "Tidak Tersedia"}
             </button>
@@ -366,7 +366,7 @@ const PeminjamanRuangan = () => {
   }, [currentPage, totalPages]);
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-[#FFF6F1] via-[#FFE4E6] to-[#FFD1D1]">
+    <div className="bg-[#FBF7EE] min-h-screen">
       <Sidebar />
 
       {selectedRoom && (
@@ -390,7 +390,7 @@ const PeminjamanRuangan = () => {
 
       <div className="lg:ml-[300px] flex-1 lg:p-10 p-4 overflow-y-auto">
         <div className="mb-8">
-          <h1 className="text-[#2D0A18] text-[32px] lg:mt-2 mt-12 font-extrabold">Daftar Ruangan</h1>
+          <h1 className="text-[#1B4F4A] text-[32px] lg:mt-2 mt-12 font-extrabold">Daftar Ruangan</h1>
           <p className="text-gray-500 text-[14px] mt-1">
             Memilih ruangan yang tersedia berdasarkan jadwal dan kapasitas
           </p>
@@ -399,7 +399,7 @@ const PeminjamanRuangan = () => {
         <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl p-6 shadow-lg">
 
           <div className="flex items-center mb-5">
-            <div className="flex-1 flex items-center bg-white rounded-full px-4 py-2 shadow-inner border border-pink-100">
+            <div className="flex-1 flex items-center bg-white rounded-full px-4 py-2 shadow-inner border border-[#E6E0D4]">
               <input
                 type="text"
                 placeholder="Telusuri name ruangan..."
@@ -412,7 +412,7 @@ const PeminjamanRuangan = () => {
                   <Icon icon="mdi:close" width={16} />
                 </button>
               )}
-              <button className="bg-gradient-to-r from-[#C0254A] to-[#E11D48] text-white rounded-full w-9 h-9 flex items-center justify-center hover:scale-105 transition flex-shrink-0">
+              <button className="bg-gradient-to-r from-[#1B4F4A] to-[#20A99A] text-white rounded-full w-9 h-9 flex items-center justify-center hover:scale-105 transition flex-shrink-0">
                 <Icon icon="mdi:magnify" />
               </button>
             </div>
@@ -474,14 +474,14 @@ const PeminjamanRuangan = () => {
               <button
                 onClick={() => setCurrentPage(1)}
                 disabled={currentPage === 1}
-                className="w-9 h-9 rounded-full bg-[#C0254A] text-white flex items-center justify-center hover:scale-105 transition disabled:opacity-40"
+                className="w-9 h-9 rounded-full bg-[#126A64] text-white flex items-center justify-center hover:scale-105 transition disabled:opacity-40"
               >
                 <Icon icon="mdi:chevron-double-left" />
               </button>
               <button
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="w-9 h-9 rounded-full bg-[#C0254A] text-white flex items-center justify-center hover:scale-105 transition disabled:opacity-40"
+                className="w-9 h-9 rounded-full bg-[#126A64] text-white flex items-center justify-center hover:scale-105 transition disabled:opacity-40"
               >
                 <Icon icon="mdi:chevron-left" />
               </button>
